@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Collection | Noola Heritage</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body
+    class="bg-stone-50 text-stone-900 antialiased selection:bg-stone-200 selection:text-stone-900 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <header class="fixed w-full z-50 transition-all duration-300 glass-nav">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-serif font-bold tracking-tight text-stone-900 group">
+                NOOLA<span class="text-stone-500 group-hover:text-stone-700 transition-colors">.</span>
+            </a>
+
+            <nav class="hidden md:flex space-x-8 text-sm font-medium tracking-wide uppercase text-stone-600">
+                <a href="index.html" class="hover:text-stone-900 transition-colors">Home</a>
+                <a href="shop.html" class="text-stone-900 font-bold border-b border-stone-900 pb-1">Shop</a>
+                <a href="about.html" class="hover:text-stone-900 transition-colors">Our Story</a>
+                <a href="contact.html" class="hover:text-stone-900 transition-colors">Contact</a>
+            </nav>
+
+            <div class="flex items-center space-x-6 text-stone-800">
+                <a href="#" class="hover:text-stone-600 transition-colors"><i
+                        class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="#" class="relative hover:text-stone-600 transition-colors group">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span id="cart-count"
+                        class="absolute -top-2 -right-2 bg-stone-800 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full hidden">0</span>
+                </a>
+                <button id="menu-btn" class="md:hidden text-lg hover:text-stone-600 focus:outline-none">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+        class="fixed inset-y-0 right-0 w-64 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col p-8">
+        <button id="close-menu-btn" class="self-end text-2xl mb-8 p-2 text-stone-500 hover:text-stone-900">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <nav class="flex flex-col space-y-6 text-lg font-serif">
+            <a href="index.html" class="border-b border-stone-100 pb-2 hover:text-stone-600">Home</a>
+            <a href="shop.html" class="border-b border-stone-100 pb-2 hover:text-stone-600 font-bold">Shop</a>
+            <a href="about.html" class="border-b border-stone-100 pb-2 hover:text-stone-600">Our Story</a>
+            <a href="contact.html" class="border-b border-stone-100 pb-2 hover:text-stone-600">Contact</a>
+        </nav>
+    </div>
+
+    <!-- Page Header -->
+    <div class="pt-32 pb-12 bg-stone-100 text-center">
+        <h1 class="text-4xl md:text-5xl font-serif font-bold text-stone-800 mb-2">The Collection</h1>
+        <p class="text-stone-500 uppercase tracking-widest text-xs">Handpicked & Handcrafted</p>
+    </div>
+
+    <!-- Shop Content -->
+    <main class="flex-grow container mx-auto px-6 py-12">
+        <div class="flex flex-col lg:flex-row gap-12">
+
+            <!-- Sidebar Filters -->
+            <aside class="w-full lg:w-1/4 space-y-8">
+                <div>
+                    <h3 class="font-serif font-bold text-lg mb-4 text-stone-800 border-b border-stone-200 pb-2">
+                        Categories</h3>
+                    <ul class="space-y-3 text-sm text-stone-600">
+                        <li><a href="#"
+                                class="hover:text-stone-900 transition-colors flex justify-between"><span>Dresses</span>
+                                <span class="text-stone-400 text-xs">08</span></a></li>
+                        <li><a href="#" class="hover:text-stone-900 transition-colors flex justify-between"><span>Tops &
+                                    Tunics</span> <span class="text-stone-400 text-xs">12</span></a></li>
+                        <li><a href="#"
+                                class="hover:text-stone-900 transition-colors flex justify-between"><span>Bottoms</span>
+                                <span class="text-stone-400 text-xs">05</span></a></li>
+                        <li><a href="#"
+                                class="hover:text-stone-900 transition-colors flex justify-between"><span>Accessories</span>
+                                <span class="text-stone-400 text-xs">15</span></a></li>
+                        <li><a href="#" class="hover:text-stone-900 transition-colors flex justify-between"><span>Home
+                                    Living</span> <span class="text-stone-400 text-xs">03</span></a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="font-serif font-bold text-lg mb-4 text-stone-800 border-b border-stone-200 pb-2">Material
+                    </h3>
+                    <div class="space-y-2">
+                        <label class="flex items-center space-x-3 cursor-pointer group">
+                            <input type="checkbox" class="accent-stone-800 w-4 h-4">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Organic Cotton</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer group">
+                            <input type="checkbox" class="accent-stone-800 w-4 h-4">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Raw Linen</span>
+                        </label>
+                        <label class="flex items-center space-x-3 cursor-pointer group">
+                            <input type="checkbox" class="accent-stone-800 w-4 h-4">
+                            <span class="text-sm text-stone-600 group-hover:text-stone-900">Handloomed Silk</span>
+                        </label>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Product Grid -->
+            <div class="w-full lg:w-3/4">
+
+                <!-- Toolbar -->
+                <div class="flex justify-between items-center mb-8 pb-4 border-b border-stone-200">
+                    <span class="text-sm text-stone-500">Showing 6 of 24 products</span>
+                    <select class="bg-transparent text-sm text-stone-700 border-none focus:ring-0 cursor-pointer">
+                        <option>Sort by: Featured</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Newest Arrivals</option>
+                    </select>
+                </div>
+
+                <!-- Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8 gap-y-12">
+
+                    <!-- Product Item 1 -->
+                    <div class="group">
+                        <div class="relative overflow-hidden mb-4 bg-stone-100 aspect-[3/4]">
+                            <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?q=80&w=1976&auto=format&fit=crop"
+                                class="w-full h-full object-cover transition-transform duration-700 transform group-hover:scale-105"
+                                alt="Product">
+                            <span
+                                class="absolute top-4 left-4 bg-stone-900 text-white text-[10px] font-bold px-2 py-1 uppercase tracking-widest">New</span>
+
+                            <div
+                                class="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                <button
+                                    class="add-to-cart w-full bg-white text-stone-900 font-bold uppercase text-xs py-3 hover:bg-stone-900 hover:text-white transition-colors shadow-lg">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-lg text-stone-800 group-hover:text-stone-600 transition-colors">
+                                Embroidered Cotton Shift</h3>
+                            <p class="text-stone-500 text-sm mt-1">LKR 5,500.00</p>
+                        </div>
+                    </div>
+
+                    <!-- Product Item 2 -->
+                    <div class="group">
+                        <div class="relative overflow-hidden mb-4 bg-stone-100 aspect-[3/4]">
+                            <img src="https://images.unsplash.com/photo-1585487000160-6ebcfceb0d03?q=80&w=1934&auto=format&fit=crop"
+                                class="w-full h-full object-cover transition-transform duration-700 transform group-hover:scale-105"
+                                alt="Product">
+                            <div
+                                class="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                <button
+                                    class="add-to-cart w-full bg-white text-stone-900 font-bold uppercase text-xs py-3 hover:bg-stone-900 hover:text-white transition-colors shadow-lg">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-lg text-stone-800 group-hover:text-stone-600 transition-colors">
+                                Linen Trousers - Sand</h3>
+                            <p class="text-stone-500 text-sm mt-1">LKR 4,800.00</p>
+                        </div>
+                    </div>
+
+                    <!-- Product Item 3 -->
+                    <div class="group">
+                        <div class="relative overflow-hidden mb-4 bg-stone-100 aspect-[3/4]">
+                            <img src="https://images.unsplash.com/photo-1434389677669-e08b4cac3105?q=80&w=2005&auto=format&fit=crop"
+                                class="w-full h-full object-cover transition-transform duration-700 transform group-hover:scale-105"
+                                alt="Product">
+                            <div
+                                class="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                <button
+                                    class="add-to-cart w-full bg-white text-stone-900 font-bold uppercase text-xs py-3 hover:bg-stone-900 hover:text-white transition-colors shadow-lg">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-lg text-stone-800 group-hover:text-stone-600 transition-colors">
+                                Traditional Batik Sarong</h3>
+                            <p class="text-stone-500 text-sm mt-1">LKR 3,500.00</p>
+                        </div>
+                    </div>
+
+                    <!-- Product Item 4 -->
+                    <div class="group">
+                        <div class="relative overflow-hidden mb-4 bg-stone-100 aspect-[3/4]">
+                            <img src="https://images.unsplash.com/photo-1551488852-0801751acbe9?q=80&w=2070&auto=format&fit=crop"
+                                class="w-full h-full object-cover transition-transform duration-700 transform group-hover:scale-105"
+                                alt="Product">
+                            <span
+                                class="absolute top-4 left-4 bg-stone-500 text-white text-[10px] font-bold px-2 py-1 uppercase tracking-widest">Sale</span>
+                            <div
+                                class="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                <button
+                                    class="add-to-cart w-full bg-white text-stone-900 font-bold uppercase text-xs py-3 hover:bg-stone-900 hover:text-white transition-colors shadow-lg">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-lg text-stone-800 group-hover:text-stone-600 transition-colors">
+                                Relaxed Fit Tunic</h3>
+                            <p class="text-stone-500 text-sm mt-1"><span class="line-through text-stone-400 mr-2">LKR
+                                    6,000.00</span> LKR 4,500.00</p>
+                        </div>
+                    </div>
+
+                    <!-- Product Item 5 -->
+                    <div class="group">
+                        <div class="relative overflow-hidden mb-4 bg-stone-100 aspect-[3/4]">
+                            <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?q=80&w=1935&auto=format&fit=crop"
+                                class="w-full h-full object-cover transition-transform duration-700 transform group-hover:scale-105"
+                                alt="Product">
+                            <div
+                                class="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                <button
+                                    class="add-to-cart w-full bg-white text-stone-900 font-bold uppercase text-xs py-3 hover:bg-stone-900 hover:text-white transition-colors shadow-lg">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-lg text-stone-800 group-hover:text-stone-600 transition-colors">
+                                Handwoven Bag</h3>
+                            <p class="text-stone-500 text-sm mt-1">LKR 4,200.00</p>
+                        </div>
+                    </div>
+
+                    <!-- Product Item 6 -->
+                    <div class="group">
+                        <div class="relative overflow-hidden mb-4 bg-stone-100 aspect-[3/4]">
+                            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop"
+                                class="w-full h-full object-cover transition-transform duration-700 transform group-hover:scale-105"
+                                alt="Product">
+                            <div
+                                class="absolute inset-x-0 bottom-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                                <button
+                                    class="add-to-cart w-full bg-white text-stone-900 font-bold uppercase text-xs py-3 hover:bg-stone-900 hover:text-white transition-colors shadow-lg">
+                                    Add to Cart
+                                </button>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-lg text-stone-800 group-hover:text-stone-600 transition-colors">
+                                Statement Evening Wear</h3>
+                            <p class="text-stone-500 text-sm mt-1">LKR 15,000.00</p>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Pagination -->
+                <div class="mt-16 flex justify-center space-x-2">
+                    <a href="#"
+                        class="w-8 h-8 flex items-center justify-center bg-stone-800 text-white text-xs font-bold">1</a>
+                    <a href="#"
+                        class="w-8 h-8 flex items-center justify-center border border-stone-200 text-stone-600 hover:bg-stone-100 text-xs font-bold">2</a>
+                    <a href="#"
+                        class="w-8 h-8 flex items-center justify-center border border-stone-200 text-stone-600 hover:bg-stone-100 text-xs font-bold">3</a>
+                    <span class="w-8 h-8 flex items-center justify-center text-stone-400 text-xs">...</span>
+                    <a href="#"
+                        class="w-8 h-8 flex items-center justify-center border border-stone-200 text-stone-600 hover:bg-stone-100 text-xs font-bold"><i
+                            class="fa-solid fa-angle-right"></i></a>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-white py-16 mt-auto">
+        <div class="container mx-auto px-6">
+            <div
+                class="text-center md:text-left flex flex-col md:flex-row justify-between items-center text-xs text-stone-500 uppercase tracking-wider">
+                <p>&copy; 2026 Noola Heritage. All rights reserved.</p>
+                <div class="space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-stone-300">Privacy</a>
+                    <a href="#" class="hover:text-stone-300">Terms</a>
+                    <a href="#" class="hover:text-stone-300">Instagram</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

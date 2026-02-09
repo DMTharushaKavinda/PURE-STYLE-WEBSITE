@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noola Heritage | Handcrafted Elegance</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Config for Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-stone-50 text-stone-900 antialiased selection:bg-stone-200 selection:text-stone-900">
+
+    <!-- Navbar -->
+    <header class="fixed w-full z-50 transition-all duration-300 glass-nav">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-serif font-bold tracking-tight text-stone-900 group">
+                NOOLA<span class="text-stone-500 group-hover:text-stone-700 transition-colors">.</span>
+            </a>
+            
+            <nav class="hidden md:flex space-x-8 text-sm font-medium tracking-wide uppercase text-stone-600">
+                <a href="index.html" class="text-stone-900 hover:text-stone-600 transition-colors">Home</a>
+                <a href="shop.html" class="hover:text-stone-900 transition-colors">Shop</a>
+                <a href="about.html" class="hover:text-stone-900 transition-colors">Our Story</a>
+                <a href="contact.html" class="hover:text-stone-900 transition-colors">Contact</a>
+            </nav>
+
+            <div class="flex items-center space-x-6 text-stone-800">
+                <a href="#" class="hover:text-stone-600 transition-colors"><i class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="#" class="relative hover:text-stone-600 transition-colors group">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-stone-800 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full hidden">0</span>
+                </a>
+                <button id="menu-btn" class="md:hidden text-lg hover:text-stone-600 focus:outline-none">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="fixed inset-y-0 right-0 w-64 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col p-8">
+        <button id="close-menu-btn" class="self-end text-2xl mb-8 p-2 text-stone-500 hover:text-stone-900">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <nav class="flex flex-col space-y-6 text-lg font-serif">
+            <a href="index.html" class="border-b border-stone-100 pb-2 hover:text-stone-600">Home</a>
+            <a href="shop.html" class="border-b border-stone-100 pb-2 hover:text-stone-600">Shop</a>
+            <a href="about.html" class="border-b border-stone-100 pb-2 hover:text-stone-600">Our Story</a>
+            <a href="contact.html" class="border-b border-stone-100 pb-2 hover:text-stone-600">Contact</a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="h-screen w-full relative overflow-hidden flex items-center justify-center">
+        <!-- Background Image with Overlay -->
+        <div class="absolute inset-0 bg-stone-900/20 z-10 w-full h-full"></div>
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop" 
+             alt="Handcrafted Fashion" 
+             class="absolute inset-0 w-full h-full object-cover animate-kenburns text-transparent">
+        
+        <div class="relative z-20 text-center px-4 max-w-4xl mx-auto text-white mt-16">
+            <p class="text-sm md:text-base font-medium tracking-[0.2em] uppercase mb-4 opacity-0 animate-fade-in-up delay-100">Handcrafted in Sri Lanka</p>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-serif font-bold mb-6 leading-tight opacity-0 animate-fade-in-up delay-200 drop-shadow-lg">
+                Wear The <br> <span class="italic font-light">Artistry</span>
+            </h1>
+            <p class="text-lg md:text-xl font-light max-w-xl mx-auto mb-10 text-stone-100 opacity-0 animate-fade-in-up delay-300">
+                Ethically sourced, thoughtfully designed, and handcrafted for the modern soul.
+            </p>
+            <div class="opacity-0 animate-fade-in-up delay-500">
+                <a href="shop.html" class="inline-block bg-white text-stone-900 px-8 py-4 text-sm font-bold tracking-widest uppercase hover:bg-stone-100 transition-colors duration-300">
+                    Explore Collection
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="py-24 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-stone-800 mb-4">Curated Essentials</h2>
+                <div class="w-16 h-0.5 bg-stone-300 mx-auto"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+                
+                <!-- Product 1 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden mb-4 bg-stone-100 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=2020&auto=format&fit=crop" 
+                             alt="Linen Wrap Dress" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out">
+                        <div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <button class="add-to-cart absolute bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 bg-white hover:bg-stone-800 hover:text-white text-stone-900 text-xs font-bold uppercase tracking-wider py-3 px-6 shadow-lg min-w-[140px]">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-lg font-serif text-stone-800">The Linen Wrap</h3>
+                        <p class="text-stone-500 text-sm mt-1">LKR 8,500.00</p>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden mb-4 bg-stone-100 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1529139574466-a302d2052574?q=80&w=2070&auto=format&fit=crop" 
+                             alt="Artisan Woven Top" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out">
+                         <button class="add-to-cart absolute bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 bg-white hover:bg-stone-800 hover:text-white text-stone-900 text-xs font-bold uppercase tracking-wider py-3 px-6 shadow-lg min-w-[140px]">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-lg font-serif text-stone-800">Artisan Woven Top</h3>
+                        <p class="text-stone-500 text-sm mt-1">LKR 6,200.00</p>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="group cursor-pointer">
+                    <div class="relative overflow-hidden mb-4 bg-stone-100 aspect-[3/4]">
+                        <img src="https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?q=80&w=2072&auto=format&fit=crop" 
+                             alt="Hand-Dyed Scarf" 
+                             class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700 ease-out">
+                         <button class="add-to-cart absolute bottom-6 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 bg-white hover:bg-stone-800 hover:text-white text-stone-900 text-xs font-bold uppercase tracking-wider py-3 px-6 shadow-lg min-w-[140px]">
+                            Add to Cart
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <h3 class="text-lg font-serif text-stone-800">Silk Blend Tunic</h3>
+                        <p class="text-stone-500 text-sm mt-1">LKR 12,000.00</p>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="mt-16 text-center">
+                <a href="shop.html" class="inline-block border-b border-stone-800 pb-1 text-stone-800 uppercase tracking-widest text-xs font-bold hover:text-stone-500 hover:border-stone-500 transition-colors">
+                    View All Products
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Narrative Section -->
+    <section class="py-24 bg-stone-100">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center gap-12 lg:gap-24">
+                <div class="w-full md:w-1/2">
+                    <div class="relative">
+                        <div class="absolute -top-4 -left-4 w-full h-full border-2 border-stone-300 z-0"></div>
+                        <img src="https://images.unsplash.com/photo-1459745930869-b3d0d72c3cbb?q=80&w=1970&auto=format&fit=crop" 
+                             alt="Our Craft" 
+                             class="relative z-10 w-full h-[500px] object-cover shadow-xl grayscale hover:grayscale-0 transition-all duration-700">
+                    </div>
+                </div>
+                <div class="w-full md:w-1/2">
+                    <span class="text-stone-500 text-xs font-bold tracking-[0.2em] uppercase mb-4 block">Our Philosophie</span>
+                    <h2 class="text-4xl md:text-5xl font-serif text-stone-800 mb-6 leading-tight">Crafted with Soul,<br>Worn with Pride.</h2>
+                    <p class="text-stone-600 mb-6 leading-relaxed">
+                        Every piece at Noola Heritage tells a story. From the hands that spun the cotton to the artisan who stitched the final seam, our garments are a testament to the timeless beauty of Sri Lankan craftsmanship.
+                    </p>
+                    <p class="text-stone-600 mb-8 leading-relaxed">
+                        We believe in slow fashion—creating pieces that breathe, last, and age gracefully with you.
+                    </p>
+                    <a href="about.html" class="bg-stone-800 text-white px-8 py-3 text-xs font-bold uppercase tracking-widest hover:bg-stone-700 transition-colors">
+                        Read Our Story
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-white py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12 border-b border-stone-800 pb-12">
+                <div class="col-span-1 md:col-span-1">
+                    <h3 class="text-2xl font-serif font-bold mb-6">NOOLA.</h3>
+                    <p class="text-stone-400 text-sm leading-relaxed mb-6">
+                        Timeless, handcrafted apparel for the conscious individual. Designed and made in Sri Lanka.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-stone-400 hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="text-stone-400 hover:text-white transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="text-stone-400 hover:text-white transition-colors"><i class="fa-brands fa-pinterest"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-stone-500 mb-6">Shop</h4>
+                    <ul class="space-y-3 text-sm text-stone-300">
+                        <li><a href="#" class="hover:text-white transition-colors">All Products</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Dresses</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Accessories</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-stone-500 mb-6">Support</h4>
+                    <ul class="space-y-3 text-sm text-stone-300">
+                        <li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Care Instructions</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-widest text-stone-500 mb-6">Newsletter</h4>
+                    <p class="text-stone-400 text-xs mb-4">Subscribe for early access to new details.</p>
+                    <form class="flex border border-stone-700">
+                        <input type="email" placeholder="Your email" class="bg-transparent text-white px-4 py-2 w-full focus:outline-none text-sm placeholder-stone-600">
+                        <button class="bg-stone-800 px-4 py-2 text-white hover:bg-stone-700 transition-colors uppercase text-xs font-bold">Join</button>
+                    </form>
+                </div>
+            </div>
+            <div class="text-center md:text-left flex flex-col md:flex-row justify-between items-center text-xs text-stone-500 uppercase tracking-wider">
+                <p>&copy; 2026 Noola Heritage. All rights reserved.</p>
+                <div class="space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-stone-300">Privacy</a>
+                    <a href="#" class="hover:text-stone-300">Terms</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Animations Setup -->
+    <style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+    </style>
+    <script src="script.js"></script>
+</body>
+</html>

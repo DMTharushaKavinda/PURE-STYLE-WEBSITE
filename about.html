@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | Noola Heritage</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stone: {
+                            50: '#fafaf9',
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            300: '#d6d3d1',
+                            400: '#a8a29e',
+                            500: '#78716c',
+                            600: '#57534e',
+                            700: '#44403c',
+                            800: '#292524',
+                            900: '#1c1917',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body
+    class="bg-stone-50 text-stone-900 antialiased selection:bg-stone-200 selection:text-stone-900 flex flex-col min-h-screen">
+
+    <!-- Navbar -->
+    <header class="fixed w-full z-50 transition-all duration-300 glass-nav">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-serif font-bold tracking-tight text-stone-900 group">
+                NOOLA<span class="text-stone-500 group-hover:text-stone-700 transition-colors">.</span>
+            </a>
+
+            <nav class="hidden md:flex space-x-8 text-sm font-medium tracking-wide uppercase text-stone-600">
+                <a href="index.html" class="hover:text-stone-900 transition-colors">Home</a>
+                <a href="shop.html" class="hover:text-stone-900 transition-colors">Shop</a>
+                <a href="about.html" class="text-stone-900 font-bold border-b border-stone-900 pb-1">Our Story</a>
+                <a href="contact.html" class="hover:text-stone-900 transition-colors">Contact</a>
+            </nav>
+
+            <div class="flex items-center space-x-6 text-stone-800">
+                <a href="#" class="hover:text-stone-600 transition-colors"><i
+                        class="fa-solid fa-magnifying-glass"></i></a>
+                <a href="#" class="relative hover:text-stone-600 transition-colors group">
+                    <i class="fa-solid fa-basket-shopping"></i>
+                    <span id="cart-count"
+                        class="absolute -top-2 -right-2 bg-stone-800 text-white text-[10px] w-4 h-4 flex items-center justify-center rounded-full hidden">0</span>
+                </a>
+                <button id="menu-btn" class="md:hidden text-lg hover:text-stone-600 focus:outline-none">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu"
+        class="fixed inset-y-0 right-0 w-64 bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-in-out md:hidden flex flex-col p-8">
+        <button id="close-menu-btn" class="self-end text-2xl mb-8 p-2 text-stone-500 hover:text-stone-900">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <nav class="flex flex-col space-y-6 text-lg font-serif">
+            <a href="index.html" class="border-b border-stone-100 pb-2 hover:text-stone-600">Home</a>
+            <a href="shop.html" class="border-b border-stone-100 pb-2 hover:text-stone-600">Shop</a>
+            <a href="about.html" class="border-b border-stone-100 pb-2 hover:text-stone-600 font-bold">Our Story</a>
+            <a href="contact.html" class="border-b border-stone-100 pb-2 hover:text-stone-600">Contact</a>
+        </nav>
+    </div>
+
+    <!-- Hero -->
+    <section class="h-[60vh] relative flex items-center justify-center bg-stone-900 overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1596489396348-1854495c0269?q=80&w=2070&auto=format&fit=crop"
+            class="absolute inset-0 w-full h-full object-cover opacity-50" alt="Weaving loom">
+        <div class="relative z-10 text-center text-white px-4">
+            <h1 class="text-5xl md:text-7xl font-serif font-bold mb-6">The Artisan's Touch</h1>
+            <p class="text-stone-200 text-lg md:text-xl max-w-2xl mx-auto font-light">
+                Preserving heritage through every stitch, weave, and dye.
+            </p>
+        </div>
+    </section>
+
+    <!-- Content -->
+    <main class="container mx-auto px-6 py-24">
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center mb-24">
+            <div class="space-y-6">
+                <span class="text-stone-500 text-xs font-bold uppercase tracking-widest">Our Beginning</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-stone-800">Born from Tradition</h2>
+                <div class="w-12 h-0.5 bg-stone-800"></div>
+                <p class="text-stone-600 leading-relaxed">
+                    Noola Heritage began in a small village on the southern coast of Sri Lanka. Witnessing the slow
+                    decline of traditional weaving communities, we set out on a mission to revitalize these ancient
+                    crafts.
+                </p>
+                <p class="text-stone-600 leading-relaxed">
+                    What started as a small collection of handwoven scarves has grown into a lifestyle brand that
+                    champions the "slow fashion" movement. We believe that true luxury lies in the time, patience, and
+                    skill poured into every garment.
+                </p>
+            </div>
+            <div class="relative pl-8 pt-8">
+                <div
+                    class="absolute top-0 left-0 w-full h-full border-2 border-stone-200 z-0 transform translate-x-4 -translate-y-4">
+                </div>
+                <img src="https://images.unsplash.com/photo-1582239414578-1a52fc11ab7a?q=80&w=1968&auto=format&fit=crop"
+                    class="relative z-10 w-full h-auto shadow-xl" alt="Founder">
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center mb-24 flex-row-reverse">
+            <div class="relative pr-8 pb-8 md:order-2">
+                <div
+                    class="absolute bottom-0 right-0 w-full h-full bg-stone-200 z-0 transform -translate-x-4 translate-y-4">
+                </div>
+                <img src="https://images.unsplash.com/photo-1606293926075-69a00dbfde81?q=80&w=1978&auto=format&fit=crop"
+                    class="relative z-10 w-full h-auto shadow-xl grayscale hover:grayscale-0 transition-all duration-700"
+                    alt="Weaving">
+            </div>
+
+            <div class="space-y-6 md:order-1">
+                <span class="text-stone-500 text-xs font-bold uppercase tracking-widest">The Process</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-stone-800">Ethical & Sustainable</h2>
+                <div class="w-12 h-0.5 bg-stone-800"></div>
+                <p class="text-stone-600 leading-relaxed">
+                    We work directly with artisan families, ensuring fair wages and safe working conditions. Our
+                    materials are sourced locally—organic cottons, raw silks, and natural dyes derived from roots and
+                    berries.
+                </p>
+                <p class="text-stone-600 leading-relaxed">
+                    Every piece you purchase supports a family and keeps a dying art form alive. It is fashion with a
+                    conscience, style with a soul.
+                </p>
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold text-stone-800 mb-6">Master Artisans</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-8 mt-12">
+                <!-- Artisan 1 -->
+                <div class="text-center">
+                    <img src="https://images.unsplash.com/photo-1627947113110-388de13eecc1?q=80&w=1974&auto=format&fit=crop"
+                        class="w-48 h-48 mx-auto rounded-full object-cover mb-4 border-4 border-stone-100 shadow-md">
+                    <h4 class="font-serif text-lg font-bold">Lakshmi</h4>
+                    <p class="text-xs text-stone-500 uppercase tracking-widest mt-1">Master Weaver</p>
+                </div>
+                <!-- Artisan 2 -->
+                <div class="text-center">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?q=80&w=1888&auto=format&fit=crop"
+                        class="w-48 h-48 mx-auto rounded-full object-cover mb-4 border-4 border-stone-100 shadow-md">
+                    <h4 class="font-serif text-lg font-bold">Nimali</h4>
+                    <p class="text-xs text-stone-500 uppercase tracking-widest mt-1">Head of Design</p>
+                </div>
+                <!-- Artisan 3 -->
+                <div class="text-center">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=1887&auto=format&fit=crop"
+                        class="w-48 h-48 mx-auto rounded-full object-cover mb-4 border-4 border-stone-100 shadow-md">
+                    <h4 class="font-serif text-lg font-bold">Kamal</h4>
+                    <p class="text-xs text-stone-500 uppercase tracking-widest mt-1">Dye Specialist</p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Reuse -->
+    <footer class="bg-stone-900 text-white py-16 mt-auto">
+        <div class="container mx-auto px-6">
+            <div
+                class="text-center md:text-left flex flex-col md:flex-row justify-between items-center text-xs text-stone-500 uppercase tracking-wider">
+                <p>&copy; 2026 Noola Heritage. All rights reserved.</p>
+                <div class="space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-stone-300">Privacy</a>
+                    <a href="#" class="hover:text-stone-300">Terms</a>
+                    <a href="#" class="hover:text-stone-300">Instagram</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
